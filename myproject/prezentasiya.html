@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do Siyahısı</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            background: white;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .kutu {
+            width: 320px;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .giris {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        input, select, button {
+            padding: 8px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 15px;
+        }
+
+        .filter button {
+            flex: 1;
+            background: #e9e9e9;
+            color: #333;
+            font-weight: normal;
+            font-size: 13px;
+            padding: 6px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .is {
+            background: #ddd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .sexsi {
+            background: #cceeff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="kutu">
+    <h2>To-Do Siyahısı</h2>
+
+    <div class="giris">
+        <input type="text" placeholder="Tapşırığı yazın">
+        <select>
+            <option value="is">İş</option>
+            <option value="sexsi">Şəxsi</option>
+        </select>
+        <button>Əlavə et</button>
+    </div>
+
+    <div class="filter">
+        <button>Hamısı</button>
+        <button>İş</button>
+        <button>Şəxsi</button>
+    </div>
+
+    <ul></ul>
+</div>
+
+<script>
+let input = document.querySelector("input");
+let select = document.querySelector("select");
+let list = document.querySelector("ul");
+let tasks = [];
+
+document.querySelector(".giris button").onclick = function() {
+    if(input.value == "") return;
+
+    tasks.push({text: input.value, category: select.value});
+    show(tasks);
+    input.value = "";
+};
+
+function show(arr) {
+    list.innerHTML = "";
+
+    for(let i = 0; i < arr.length; i++) {
+        list.innerHTML += "<li>" 
+        + arr[i].text + 
+        " <span class='" + arr[i].category + "'>" 
+        + (arr[i].category == "is" ? "İş" : "Şəxsi") 
+        + "</span></li>";
+    }
+}
+
+// filter
+document.querySelectorAll(".filter button")[0].onclick = function() {
+    show(tasks);
+};
+
+document.querySelectorAll(".filter button")[1].onclick = function() {
+    show(tasks.filter(function(t){ return t.category == "is"; }));
+};
+
+document.querySelectorAll(".filter button")[2].onclick = function() {
+    show(tasks.filter(function(t){ return t.category == "sexsi"; }));
+};
+</script>
+
+</body>
+</html>
+
+
